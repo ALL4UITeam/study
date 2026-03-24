@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — 자주 묻는 질문</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/icons.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-nav="faq" class="flex min-h-screen flex-col bg-gradient-to-b from-slate-50 via-indigo-50 to-sky-100 text-slate-900 [font-family:'Plus_Jakarta_Sans','Noto_Sans_KR',sans-serif]">
+  <div id="site-header"></div>
+  <main class="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
+    <nav aria-label="현재 위치" class="mb-4">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+        <li><a href="./index.html" class="hover:text-indigo-600">홈</a></li>
+        <li class="flex items-center gap-2"><span class="text-slate-400" aria-hidden="true">/</span><span class="font-semibold text-slate-900" aria-current="page">FAQ</span></li>
+      </ol>
+    </nav>
+    <h1 class="flex items-center gap-2 text-3xl font-black">
+      <span class="material-symbols-outlined text-indigo-600" aria-hidden="true">quiz</span>
+      자주 묻는 질문
+    </h1>
+    <p class="mt-2 text-sm text-slate-600">아코디언은 <code class="rounded bg-slate-200/80 px-1 text-xs">data-ui="accordion"</code> 와 <code class="rounded bg-slate-200/80 px-1 text-xs">ui.js</code>의 <code class="rounded bg-slate-200/80 px-1 text-xs">initAccordion</code>으로 동작합니다. 메인과 동일한 마크업 패턴입니다.</p>
+
+    <div data-ui="accordion" data-accordion-exclusive="true" class="mt-8 space-y-2">
+      <div data-accordion-item class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h2 class="text-base font-semibold">
+          <button type="button" data-accordion-trigger class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50" aria-expanded="false" id="faq-q1">
+            JSON 데이터가 안 불러와져요
+            <span class="material-symbols-outlined text-slate-400" aria-hidden="true">expand_more</span>
+          </button>
+        </h2>
+        <div data-accordion-panel class="border-t border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700" role="region" aria-labelledby="faq-q1" hidden>
+          <code class="text-xs">file://</code> 로 HTML을 연 경우 CORS로 <code class="text-xs">fetch</code> 가 실패할 수 있습니다. 로컬 HTTP 서버로 <code class="text-xs">html</code> 폴더를 열어 주세요.
+        </div>
+      </div>
+      <div data-accordion-item class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h2 class="text-base font-semibold">
+          <button type="button" data-accordion-trigger class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50" aria-expanded="false" id="faq-q2">
+            목록 테이블에서 제목이 안 보여요 (N만 보임)
+            <span class="material-symbols-outlined text-slate-400" aria-hidden="true">expand_more</span>
+          </button>
+        </h2>
+        <div data-accordion-panel class="border-t border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700" role="region" aria-labelledby="faq-q2" hidden>
+          제목 <code class="text-xs">&lt;td&gt;</code> 에 <code class="text-xs">max-w-0</code> 를 쓰면 최대 너비가 0이 되어 텍스트가 통째로 잘릴 수 있습니다. <code class="text-xs">table-fixed</code> + <code class="text-xs">colgroup</code> 으로 열 비율을 주고, 셀에는 <code class="text-xs">min-w-0</code> 과 링크에 <code class="text-xs">truncate</code> 조합을 사용하세요.
+        </div>
+      </div>
+      <div data-accordion-item class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h2 class="text-base font-semibold">
+          <button type="button" data-accordion-trigger class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50" aria-expanded="false" id="faq-q3">
+            모달이 열린 뒤 삭제 버튼이 동작하지 않아요
+            <span class="material-symbols-outlined text-slate-400" aria-hidden="true">expand_more</span>
+          </button>
+        </h2>
+        <div data-accordion-panel class="border-t border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700" role="region" aria-labelledby="faq-q3" hidden>
+          테이블 행을 스크립트로 다시 그리면, 모달 열기 리스너가 초기에만 붙은 경우 이벤트가 사라집니다. 이 프로젝트는 <code class="text-xs">document</code> 위임으로 <code class="text-xs">[data-modal-open]</code> 을 처리합니다.
+        </div>
+      </div>
+      <div data-accordion-item class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h2 class="text-base font-semibold">
+          <button type="button" data-accordion-trigger class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50" aria-expanded="false" id="faq-q4">
+            아코디언과 탭의 차이는?
+            <span class="material-symbols-outlined text-slate-400" aria-hidden="true">expand_more</span>
+          </button>
+        </h2>
+        <div data-accordion-panel class="border-t border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700" role="region" aria-labelledby="faq-q4" hidden>
+          탭은 <code class="text-xs">role="tablist"</code> / <code class="text-xs">tab</code> / <code class="text-xs">tabpanel</code> 과 좌우 화살표 키 패턴을 씁니다. FAQ 아코디언은 단일 패널 확장에 <code class="text-xs">aria-expanded</code> 와 <code class="text-xs">hidden</code> 을 쓰는 구조가 일반적입니다.
+        </div>
+      </div>
+      <div data-accordion-item class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h2 class="text-base font-semibold">
+          <button type="button" data-accordion-trigger class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50" aria-expanded="false" id="faq-q5">
+            회원가입 3단계 데모는 어디까지 되나요?
+            <span class="material-symbols-outlined text-slate-400" aria-hidden="true">expand_more</span>
+          </button>
+        </h2>
+        <div data-accordion-panel class="border-t border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700" role="region" aria-labelledby="faq-q5" hidden>
+          약관·본인확인(가짜 SMS)·회원정보까지 프론트 검증만 있습니다. 인증번호 데모는 <code class="text-xs">123456</code> 또는 임의 6자리를 입력하면 통과합니다.
+        </div>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-sm text-slate-500"><a href="./index.html" class="font-medium text-indigo-600 hover:underline">← 홈으로</a></p>
+  </main>
+  <div id="site-footer"></div>
+  <script src="./assets/js/layout.js"></script>
+  <script src="./assets/js/ui.js"></script>
+</body>
+</html>

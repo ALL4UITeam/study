@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "label": "홈", "href": "./index.html" },
+    { "label": "컴포넌트 가이드", "href": "./components.html" },
+    { "label": "브레드크럼 JSON 데모" }
+  ]
+}

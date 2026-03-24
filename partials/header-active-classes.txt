@@ -1,0 +1,16 @@
+================================================================================
+헤더 네비 — 현재 메뉴 "활성" 스타일 (Tailwind 클래스만 교체)
+================================================================================
+
+[비활성] (기본)
+rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5
+
+[활성] (현재 페이지에 해당하는 <a> 하나만)
+rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-900 transition whitespace-nowrap inline-flex items-center gap-1.5
+
+접근성(선택): 활성 링크에 aria-current="page" 추가
+
+JSP 예시 (게시판일 때만):
+<c:if test="${nav eq 'board'}"> ... 활성 클래스 ... </c:if>
+
+================================================================================

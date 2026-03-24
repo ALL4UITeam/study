@@ -1,0 +1,45 @@
+<!--
+  =============================================================================
+  [인수인계] 공통 헤더 HTML 조각
+  - JSP: <%@ include file="/WEB-INF/views/common/header.jspf" %> 등으로 삽입
+  - 또는 복사 후 레이아웃 템플릿에 붙여넣기
+  - 현재 메뉴 강조: 아래 nav의 <a> 중 하나만 "활성" 클래스로 교체 (파일 하단 주석 참고)
+  - 아이콘: 페이지 <head>에 ../assets/css/icons.css (경로는 배치에 맞게 조정)
+  =============================================================================
+-->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md shadow-sm">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+    <div class="flex items-center gap-3">
+      <a href="./index.html" class="flex items-center gap-2 text-lg font-black tracking-tight text-slate-900 hover:text-indigo-600">
+        <span class="material-symbols-outlined icon-lg rounded-lg bg-indigo-600 p-1.5 text-white" aria-hidden="true">dashboard</span>
+        <span>UI Guide <span class="text-indigo-600">Portal</span></span>
+      </a>
+      <span class="hidden text-xs text-slate-500 sm:inline">실무형 퍼블·접근성 실습</span>
+    </div>
+    <nav class="flex flex-wrap items-center gap-2" aria-label="주요 메뉴">
+      <!-- 비활성 링크 클래스(기본) -->
+      <!-- 활성 시 이 링크만: border-indigo-300 bg-indigo-50 font-semibold text-indigo-900 (border-slate-300 bg-white hover:bg-slate-100 text-slate-800 제거) -->
+      <a href="./index.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">home</span><span>홈</span>
+      </a>
+      <a href="./crud-list.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">article</span><span>게시판</span>
+      </a>
+      <a href="./gallery.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">photo_library</span><span>갤러리</span>
+      </a>
+      <a href="./components.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">widgets</span><span>컴포넌트</span>
+      </a>
+      <a href="./faq.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">quiz</span><span>FAQ</span>
+      </a>
+      <a href="./a11y-dont.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">rule</span><span>접근성 반례</span>
+      </a>
+      <a href="./login.html" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition hover:bg-slate-100 whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined icon-sm opacity-90" aria-hidden="true">login</span><span>로그인·가입</span>
+      </a>
+    </nav>
+  </div>
+</header>

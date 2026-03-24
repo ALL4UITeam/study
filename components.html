@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component Guide (Premium)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/icons.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-nav="components" class="flex min-h-screen flex-col bg-gradient-to-b from-slate-50 via-indigo-50 to-sky-100 text-slate-900 [font-family:'Plus_Jakarta_Sans','Noto_Sans_KR',sans-serif]">
+  <div id="site-header"></div>
+  <main class="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+    <nav aria-label="현재 위치" class="mb-4">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+        <li><a href="./index.html" class="hover:text-indigo-600">홈</a></li>
+        <li class="flex items-center gap-2"><span class="text-slate-400" aria-hidden="true">/</span><span class="font-semibold text-slate-900" aria-current="page">컴포넌트 가이드</span></li>
+      </ol>
+    </nav>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-3xl font-black">Component Guide</h1>
+      <a href="./a11y-dont.html" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-900 hover:bg-rose-100">접근성 반례 실습</a>
+    </div>
+    <p class="text-sm text-slate-700">버튼, 폼, 탭·모달·메뉴·아코디언, 디스클로저, 스위치, 브레드크럼을 한 화면에서 쪼개서 확인합니다. 히어로·카드 슬라이더는 메인(<code class="rounded bg-slate-100 px-1 text-xs">index.html</code>)의 <code class="rounded bg-slate-100 px-1 text-xs">sliders.js</code> 참고.</p>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="font-semibold">버튼 상태별 스타일</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" class="rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-sm font-bold text-white hover:opacity-90">Primary</button>
+        <button type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-100">Secondary</button>
+        <button type="button" disabled class="cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-400">Disabled</button>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="board-parts-title">
+      <h2 id="board-parts-title" class="font-semibold">게시판 조각 컴포넌트 (실무 재조합용)</h2>
+      <p class="mt-2 text-sm text-slate-600">`crud-list.html`에서 쓰는 버튼, 뱃지, 테이블 헤더/작업셀을 분리해 둔 샘플입니다. 개발자는 이 조각을 조합해서 목록/상세/등록 UI를 만듭니다.</p>
+
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold text-slate-600">분류 뱃지</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="rounded px-2 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-700">정책자료</span>
+            <span class="rounded px-2 py-1 text-xs font-semibold bg-indigo-500/20 text-indigo-700">보도자료</span>
+            <span class="rounded px-2 py-1 text-xs font-semibold bg-amber-500/20 text-amber-700">공지사항</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold text-slate-600">작업 버튼 셋</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="#" class="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs hover:bg-slate-100">상세</a>
+            <a href="#" class="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs hover:bg-slate-100">수정</a>
+            <button type="button" class="rounded-md border border-rose-300 bg-rose-50 px-2 py-1 text-xs text-rose-700 hover:bg-rose-100">삭제</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full min-w-[680px] table-fixed border-collapse text-sm">
+          <caption class="sr-only">게시판 샘플 행</caption>
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th scope="col" class="border border-slate-200 p-3">번호</th>
+              <th scope="col" class="border border-slate-200 p-3">제목</th>
+              <th scope="col" class="border border-slate-200 p-3">분류</th>
+              <th scope="col" class="border border-slate-200 p-3">게시일</th>
+              <th scope="col" class="border border-slate-200 p-3">작업</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-200 p-3">12</td>
+              <td class="border border-slate-200 p-3">사용자 매뉴얼 업데이트 안내</td>
+              <td class="border border-slate-200 p-3"><span class="rounded px-2 py-1 text-xs font-semibold bg-indigo-500/20 text-indigo-700">보도자료</span></td>
+              <td class="border border-slate-200 p-3">2026-03-20</td>
+              <td class="border border-slate-200 p-3"><button type="button" class="rounded-md border border-rose-300 bg-rose-50 px-2 py-1 text-xs text-rose-700">삭제</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-semibold">폼 UI 가이드 (실무 확장형)</h2>
+        <span class="rounded-full bg-indigo-100 px-2 py-1 text-xs font-semibold text-indigo-700">복붙 템플릿</span>
+      </div>
+      <p class="mt-2 text-sm text-slate-600">필수/선택, 도움말, 오류, 읽기전용, 비활성 상태를 한 화면에서 확인할 수 있게 구성했습니다.</p>
+
+      <form class="mt-5 space-y-5" data-ui="validate">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div>
+            <label for="demoTitle" class="mb-1 block text-sm font-medium">제목 <span class="text-rose-500">*</span></label>
+            <input id="demoTitle" data-required aria-describedby="demoTitleError" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="예: 2026년 재정정책 추진계획 안내" />
+            <p class="mt-1 text-xs text-slate-500">최대 80자. 핵심 키워드를 앞에 배치.</p>
+            <p id="demoTitleError" class="mt-1 hidden text-xs text-rose-600">제목은 필수입니다.</p>
+          </div>
+          <div>
+            <label for="demoDept" class="mb-1 block text-sm font-medium">담당부서 <span class="text-rose-500">*</span></label>
+            <input id="demoDept" data-required aria-describedby="demoDeptError" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="예: 재정기획국" />
+            <p id="demoDeptError" class="mt-1 hidden text-xs text-rose-600">담당부서는 필수입니다.</p>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          <div>
+            <label for="demoCategory" class="mb-1 block text-sm font-medium">분류</label>
+            <select id="demoCategory" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option>정책자료</option>
+              <option>보도자료</option>
+              <option>공지사항</option>
+            </select>
+          </div>
+          <div>
+            <label for="demoStartDate" class="mb-1 block text-sm font-medium">게시 시작일</label>
+            <input id="demoStartDate" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="demoEndDate" class="mb-1 block text-sm font-medium">게시 종료일</label>
+            <input id="demoEndDate" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <fieldset class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <legend class="px-1 text-sm font-semibold">노출 채널</legend>
+            <div class="mt-2 space-y-2 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" class="h-4 w-4 rounded border-slate-300" checked /> 웹</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="h-4 w-4 rounded border-slate-300" /> 뉴스레터</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="h-4 w-4 rounded border-slate-300" /> 모바일앱</label>
+            </div>
+          </fieldset>
+          <fieldset class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <legend class="px-1 text-sm font-semibold">중요도</legend>
+            <div class="mt-2 space-y-2 text-sm">
+              <label class="flex items-center gap-2"><input type="radio" name="priority" class="h-4 w-4 border-slate-300" checked /> 상</label>
+              <label class="flex items-center gap-2"><input type="radio" name="priority" class="h-4 w-4 border-slate-300" /> 중</label>
+              <label class="flex items-center gap-2"><input type="radio" name="priority" class="h-4 w-4 border-slate-300" /> 하</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <label for="demoBody" class="mb-1 block text-sm font-medium">본문</label>
+          <textarea id="demoBody" rows="6" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="본문 내용을 입력하세요."></textarea>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+            <span>스크린리더를 위해 핵심 정보는 문단 시작부에 배치</span>
+            <span>0 / 2000</span>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-200 p-4">
+            <label for="demoAttachment" class="mb-1 block text-sm font-medium">첨부파일</label>
+            <input id="demoAttachment" type="file" class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-indigo-700 hover:file:bg-indigo-100" />
+            <p class="mt-2 text-xs text-slate-500">PDF, HWP, ZIP / 최대 20MB</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <label class="mb-1 block text-sm font-medium">상태 프리셋</label>
+            <div class="space-y-2">
+              <label for="demoReadonly" class="sr-only">읽기전용 예시</label>
+              <input id="demoReadonly" value="읽기전용 예시값" readonly class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-500" />
+              <label for="demoDisabled" class="sr-only">비활성 예시</label>
+              <input id="demoDisabled" value="비활성 예시값" disabled class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-400" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 border-t border-slate-200 pt-4">
+          <button type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm">임시저장</button>
+          <button type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm">미리보기</button>
+          <button type="submit" class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white">저장</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-ui="tabs">
+      <h2 class="font-semibold">탭 ARIA 역할 정의</h2>
+      <div role="tablist" aria-label="컴포넌트 탭" class="mt-4 flex gap-2">
+        <button role="tab" id="tab-guide" aria-selected="true" aria-controls="panel-guide" tabindex="0" class="rounded-lg bg-indigo-500 px-3 py-2 text-sm font-semibold text-white">Guide</button>
+        <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" tabindex="-1" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">Code</button>
+      </div>
+      <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+        시맨틱 HTML + 상태 정의 + 접근성 속성 세트를 기본 단위로 관리합니다.
+      </div>
+      <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700" hidden>
+        aria-selected, aria-controls, tabindex를 함께 업데이트해야 키보드 접근이 유지됩니다.
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-ui="dropdown">
+      <h2 class="font-semibold">드롭다운 키보드 탐색</h2>
+      <button type="button" data-dropdown-button aria-haspopup="true" aria-expanded="false" class="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">작업 메뉴</button>
+      <ul role="menu" class="mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1 shadow" hidden>
+        <li><button role="menuitem" class="w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">수정</button></li>
+        <li><button role="menuitem" class="w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">복제</button></li>
+        <li><button role="menuitem" class="w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">삭제</button></li>
+      </ul>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="font-semibold">모달 (포커스트랩 적용)</h2>
+      <button type="button" data-modal-open="demoModal" class="mt-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white">모달 열기</button>
+      <div id="demoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="demoModalTitle" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative mx-auto mt-24 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900">
+          <h3 id="demoModalTitle" class="text-lg font-semibold">삭제 확인</h3>
+          <p class="mt-2 text-sm text-slate-600">ESC 닫기, 트리거 포커스 복귀, Tab/Shift+Tab 포커스트랩이 적용됩니다.</p>
+          <div class="mt-5 flex justify-end gap-2">
+            <button type="button" data-modal-close class="rounded-lg border border-slate-300 px-4 py-2 text-sm">취소</button>
+            <button type="button" class="rounded-lg bg-rose-500 px-4 py-2 text-sm font-semibold text-white">삭제</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="breadcrumb-demo-title">
+      <h2 id="breadcrumb-demo-title" class="font-semibold">브레드크럼 (JSON 연동)</h2>
+      <p class="mt-1 text-sm text-slate-600"><code class="rounded bg-slate-100 px-1 text-xs">data-breadcrumb-json</code> 속성만 주면 <code class="rounded bg-slate-100 px-1 text-xs">breadcrumb.js</code>가 경로를 그립니다.</p>
+      <div class="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/80 p-4" data-breadcrumb-json="./data/breadcrumb-patterns.json"></div>
+    </section>
+
+    <section aria-labelledby="card-group-title" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 id="card-group-title" class="font-semibold">카드 정보 그룹화</h2>
+      <div role="group" aria-label="요약 카드 그룹" class="mt-4 grid gap-4 md:grid-cols-3">
+        <article class="rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 class="text-sm font-semibold text-slate-600">총 사용자</h3><p class="mt-2 text-2xl font-black">12,480</p></article>
+        <article class="rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 class="text-sm font-semibold text-slate-600">활성 세션</h3><p class="mt-2 text-2xl font-black">312</p></article>
+        <article class="rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 class="text-sm font-semibold text-slate-600">오류 건수</h3><p class="mt-2 text-2xl font-black text-rose-500">7</p></article>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="./assets/js/layout.js"></script>
+  <script src="./assets/js/breadcrumb.js"></script>
+  <script src="./assets/js/ui.js"></script>
+</body>
+</html>

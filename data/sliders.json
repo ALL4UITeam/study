@@ -1,0 +1,68 @@
+{
+  "heroSlides": [
+    {
+      "id": "h1",
+      "title": "2026 재정정책 핵심 과제",
+      "subtitle": "예산·국고·보조금 운용 방향을 한 화면에서 브리핑합니다.",
+      "theme": "indigo",
+      "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80",
+      "ctaLabel": "자료실 바로가기",
+      "ctaHref": "./crud-list.html"
+    },
+    {
+      "id": "h2",
+      "title": "디지털 전환과 업무 시스템 UI",
+      "subtitle": "접근성·일관된 컴포넌트·데이터 연동까지 실무 가이드로 정리합니다.",
+      "theme": "sky",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+      "ctaLabel": "컴포넌트 가이드",
+      "ctaHref": "./components.html"
+    },
+    {
+      "id": "h3",
+      "title": "갤러리·목록 동시 운영",
+      "subtitle": "카드형 노출과 테이블형 목록을 JSON으로 동일 데이터에 매핑하는 패턴입니다.",
+      "theme": "violet",
+      "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80",
+      "ctaLabel": "갤러리 보기",
+      "ctaHref": "./gallery.html"
+    }
+  ],
+  "cardSlides": [
+    {
+      "id": "c1",
+      "badge": "정책자료",
+      "title": "중장기 재정 운용",
+      "summary": "재정 건전성 지표와 추진 로드맵 요약 카드입니다.",
+      "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "c2",
+      "badge": "보도자료",
+      "title": "시장 안정화 대책",
+      "summary": "브리핑용 짧은 카피와 링크 CTA를 붙이기 좋은 레이아웃.",
+      "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "c3",
+      "badge": "공지",
+      "title": "시스템 점검 안내",
+      "summary": "점검 일시·영향 범위를 카드 단위로 나눠 노출합니다.",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "c4",
+      "badge": "가이드",
+      "title": "퍼블리싱 요청서",
+      "summary": "개발자→퍼블리셔 전달 항목을 폼으로 고정합니다.",
+      "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "c5",
+      "badge": "패턴",
+      "title": "모달·탭·페이지네이션",
+      "summary": "키보드 포커스와 ARIA를 한 세트로 검수합니다.",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+    }
+  ]
+}
